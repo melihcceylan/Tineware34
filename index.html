@@ -276,8 +276,9 @@
       display:none;
       padding:18px 20px 26px;
     }
-    header:hover .mega-menu,
-    .mega-menu:hover{display:block}
+    .mega-menu.open{
+  display:block;
+}
     .mega-inner{
       max-width:1240px;
       margin:auto;
@@ -536,7 +537,7 @@
     <div class="nav">
       <a class="logo" href="#home">Tine<span>ware</span></a>
       <nav class="navlinks">
-        <a href="#products">Ürünler</a><a href="#categories">Kategoriler ▾</a><a href="#experience">Deneyim</a><a href="#business">Business Plan</a><a href="#faq">SSS</a>
+        <a href="#products">Ürünler</a><a href="javascript:void(0)" onclick="toggleMegaMenu()">Kategoriler ▾</a><a href="#experience">Deneyim</a><a href="#business">Business Plan</a><a href="#faq">SSS</a>
       </nav>
       <div class="search"><input id="searchInput" placeholder="Buğday sapı kaşık, geri dönüşümlü bardak, tabak ara..." oninput="renderProducts()"><button onclick="renderProducts()">Ara</button></div>
       <div style="display:flex;gap:8px;align-items:center">
@@ -1775,6 +1776,19 @@ setLang(currentLang);
   translateFeaturePack(); decorateLiveStock(); updateAdminDash(); updateSustainDash();
 })();
 </script>
+<script>
+function toggleMegaMenu() {
+    document.querySelector('.mega-menu').classList.toggle('open');
+}
 
+document.addEventListener('click', function(e) {
+    const mega = document.querySelector('.mega-menu');
+
+    if (!e.target.closest('.mega-menu') &&
+        !e.target.closest('[onclick="toggleMegaMenu()"]')) {
+        mega.classList.remove('open');
+    }
+});
+</script>
 </body>
 </html>
