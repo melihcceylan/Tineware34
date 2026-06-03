@@ -50,6 +50,7 @@
     .hero-card{background:#fff;border:1px solid var(--line);border-radius:34px;box-shadow:var(--shadow);padding:24px;position:relative;overflow:hidden}
     .hero-card:before{content:"♻";position:absolute;right:20px;top:4px;font-size:110px;color:rgba(39,91,58,.07)}
     .fake-product{height:370px;border-radius:26px;background:linear-gradient(145deg,#dfead2,#fff,#f1dec5);display:grid;place-items:center;font-size:105px}
+    .hero-product-photo{width:100%;height:100%;object-fit:cover;border-radius:24px;display:block}
     .hero-price{display:flex;justify-content:space-between;align-items:center;margin-top:16px}
     .hero-price strong{font-size:28px;color:var(--green)}
     .badge{background:#ffe8d6;color:#a44a00;border-radius:999px;padding:8px 12px;font-weight:900;font-size:13px}
@@ -276,9 +277,7 @@
       display:none;
       padding:18px 20px 26px;
     }
-    .mega-menu.open{
-  display:block;
-}
+    .mega-menu.open{display:block}
     .mega-inner{
       max-width:1240px;
       margin:auto;
@@ -537,7 +536,7 @@
     <div class="nav">
       <a class="logo" href="#home">Tine<span>ware</span></a>
       <nav class="navlinks">
-        <a href="#products">Ürünler</a><a href="javascript:void(0)" onclick="toggleMegaMenu()">Kategoriler ▾</a><a href="#experience">Deneyim</a><a href="#business">Business Plan</a><a href="#faq">SSS</a>
+        <a href="#products">Ürünler</a><a href="javascript:void(0)" onclick="toggleMegaMenu(event)">Kategoriler ▾</a><a href="#experience">Deneyim</a><a href="#business">Business Plan</a><a href="#faq">SSS</a>
       </nav>
       <div class="search"><input id="searchInput" placeholder="Buğday sapı kaşık, geri dönüşümlü bardak, tabak ara..." oninput="renderProducts()"><button onclick="renderProducts()">Ara</button></div>
       <div style="display:flex;gap:8px;align-items:center">
@@ -636,12 +635,11 @@
         </div>
       </div>
       <div class="hero-card">
-        <div class="fake-product">🍴</div>
+        <div class="fake-product"><img id="heroProductImg" class="hero-product-photo" alt="Tineware sustainable tableware product"></div>
         <div class="hero-price">
           <div><strong>₺49,90’dan</strong><br><span class="unit">50'li B2B kaşık paketi / adet başı avantaj</span></div>
           <span class="badge">En çok satan</span>
         </div>
-        <div class="note">Hoca için net mesaj: İlk sayfada marka, slogan ve kapsam açık. Ürünlerin ana sürücüsü: buğday sapı çatal-kaşık-bıçak setleri. Destek ürünleri satış sepetini büyütür.</div>
       </div>
     </div>
   </section>
@@ -727,7 +725,7 @@
   </section>
 
   <section class="section">
-    <div class="section-head"><div><h2>SWOT Analysis</h2><p class="sub">Hoca SWOT görmek istiyor; bu bölüm sunumda direkt anlatılabilir.</p></div></div>
+    <div class="section-head"><div><h2>SWOT Analysis</h2><p class="sub">Tineware iş modelinin güçlü yönleri, gelişim alanları, fırsatları ve riskleri bu bölümde özetlenir.</p></div></div>
     <div class="swot">
       <div class="sw"><h3>Strengths</h3><ul><li>Çevre dostu marka algısı</li><li>Adet arttıkça fiyat avantajı</li><li>Günlük tüketim ürünleri</li></ul></div>
       <div class="sw"><h3>Weaknesses</h3><ul><li>Yeni marka güven sorunu</li><li>Paketleme maliyeti</li><li>Stok ve kargo yönetimi</li></ul></div>
@@ -1607,14 +1605,13 @@ function applyStaticLang(){
   document.querySelector('.hero-price strong').innerText=T('₺49,90’dan','From ₺49.90');
   document.querySelector('.hero-price .unit').innerText=T("50'li B2B kaşık paketi / adet başı avantaj",'50 pcs B2B spoon pack / unit advantage');
   document.querySelector('.badge').innerText=T('En çok satan','Best seller');
-  document.querySelector('.hero-card .note').innerText=T('Hoca için net mesaj: İlk sayfada marka, slogan ve kapsam açık. Ürünlerin ana sürücüsü: buğday sapı çatal-kaşık-bıçak setleri. Destek ürünleri satış sepetini büyütür.','Clear message for the presentation: brand, slogan and scope are visible on the first page. Main driver: wheat straw fork-spoon-knife sets. Support products increase basket size.');
   document.querySelector('.campaign h3').innerText=T('Kurumsal Toplu Alım Kampanyası','Corporate Bulk Purchase Campaign');
   document.querySelector('.campaign p').innerText=T('5000 TL üzeri ücretsiz kargo + 50-100-500-1000 adet kurumsal paketlerde birim fiyat avantajı.','Free shipping over ₺5000 + unit price advantage in 50-100-500-1000 corporate packs.');
   const ts=document.querySelectorAll('.timer small'); if(ts.length>=3){ts[0].innerText=T('Saat','Hours');ts[1].innerText=T('Dakika','Minutes');ts[2].innerText=T('Saniye','Seconds');}
   const sustain=document.querySelectorAll('.sustain-card span'); if(sustain.length>=3){sustain[0].innerText=T('Bu siparişlerle azaltılan tahmini plastik ürün','Estimated plastic items reduced by these orders');sustain[1].innerText=T('Tahmini CO₂ tasarrufu algısı','Estimated CO₂ saving perception');sustain[2].innerText=T('Eco-friendly demo sipariş sayacı','Eco-friendly demo order counter');}
   const heads=document.querySelectorAll('.section-head h2');
   if(heads.length>=9){heads[0].innerText=T('Kategori Yönetimi','Category Management');heads[1].innerText=T('Ürünler & Paket Avantajı','Products & Pack Advantage');heads[2].innerText='Customer Experience';heads[3].innerText='Business Plan';heads[4].innerText='SWOT Analysis';heads[5].innerText=T('B2B Kurumsal Toplu Alım','B2B Corporate Bulk Purchase');heads[6].innerText=T('Bundle Önerileri','Bundle Suggestions');heads[7].innerText=T('SSS, Ürün & Teslimat Açıklamaları','FAQ, Product & Delivery Details');}
-  const subs=document.querySelectorAll('.section p.sub'); if(subs.length>=8){subs[0].innerText=T('Trendyol mantığı gibi: müşteri önce kategoriye girer, sonra ürün ve paket seçer. Ana kategori cutlery; diğerleri destek ürünüdür.','Marketplace logic: the customer enters a category first, then selects product and pack. Main category is cutlery; others are support products.');subs[1].innerText=T('Her üründe 50-100-500-1000 adet seçeneği vardır. Adet arttıkça birim fiyat düşer; müşteri “smart buying” hissi alır.','Every product has 50-100-500-1000 pcs options. As quantity increases, unit price decreases and the customer feels smart buying.');subs[2].innerText=T('Müşterinin satın almama endişesini azaltan açıklamalar: fiyat, hijyen, dayanıklılık, teslimat, iade ve çevre etkisi.','Explanations reduce purchase hesitation: price, hygiene, durability, delivery, return and environmental impact.');subs[3].innerText=T('Growth roadmap, operations and sustainability strategy.','Growth roadmap, operations and sustainability strategy.');subs[4].innerText=T('Hoca SWOT görmek istiyor; bu bölüm sunumda direkt anlatılabilir.','SWOT is ready to present directly in the presentation.');subs[5].innerText=T('Kafe, ofis, okul ve etkinlikler için toplu sipariş teklifi alın. 50 ve 1000 adet paketler kurumsal müşteriler için daha avantajlıdır.','Request a bulk order offer for cafes, offices, schools and events. 50 and 1000 pcs packs are more advantageous for corporate customers.');subs[6].innerText=T('Sepet değerini artırmak için ürünleri birlikte öneriyoruz. Bu sistem “smart buying” hissini güçlendirir.','Products are suggested together to increase basket value. This strengthens the smart buying feeling.');subs[7].innerText=T('Frequently asked questions kısmı müşteri güveni için eklendi.','The FAQ section is added to increase customer trust.');}
+  const subs=document.querySelectorAll('.section p.sub'); if(subs.length>=8){subs[0].innerText=T('Trendyol mantığı gibi: müşteri önce kategoriye girer, sonra ürün ve paket seçer. Ana kategori cutlery; diğerleri destek ürünüdür.','Marketplace logic: the customer enters a category first, then selects product and pack. Main category is cutlery; others are support products.');subs[1].innerText=T('Her üründe 50-100-500-1000 adet seçeneği vardır. Adet arttıkça birim fiyat düşer; müşteri “smart buying” hissi alır.','Every product has 50-100-500-1000 pcs options. As quantity increases, unit price decreases and the customer feels smart buying.');subs[2].innerText=T('Müşterinin satın almama endişesini azaltan açıklamalar: fiyat, hijyen, dayanıklılık, teslimat, iade ve çevre etkisi.','Explanations reduce purchase hesitation: price, hygiene, durability, delivery, return and environmental impact.');subs[3].innerText=T('Growth roadmap, operations and sustainability strategy.','Growth roadmap, operations and sustainability strategy.');subs[4].innerText=T('Tineware iş modelinin güçlü yönleri, gelişim alanları, fırsatları ve riskleri bu bölümde özetlenir.','This section summarizes the strengths, development areas, opportunities and risks of the Tineware business model.');subs[5].innerText=T('Kafe, ofis, okul ve etkinlikler için toplu sipariş teklifi alın. 50 ve 1000 adet paketler kurumsal müşteriler için daha avantajlıdır.','Request a bulk order offer for cafes, offices, schools and events. 50 and 1000 pcs packs are more advantageous for corporate customers.');subs[6].innerText=T('Sepet değerini artırmak için ürünleri birlikte öneriyoruz. Bu sistem “smart buying” hissini güçlendirir.','Products are suggested together to increase basket value. This strengthens the smart buying feeling.');subs[7].innerText=T('Frequently asked questions kısmı müşteri güveni için eklendi.','The FAQ section is added to increase customer trust.');}
   const sort=document.getElementById('sortSelect'); if(sort){sort.options[0].text=T('Popüler Sıralama','Popular Sorting');sort.options[1].text=T('Fiyat Artan','Price Low to High');sort.options[2].text=T('Fiyat Azalan','Price High to Low');sort.options[3].text=T('En Ucuz Birim Fiyat','Lowest Unit Price');}
 }
 
@@ -1775,20 +1772,35 @@ setLang(currentLang);
   }
   translateFeaturePack(); decorateLiveStock(); updateAdminDash(); updateSustainDash();
 })();
-</script>
-<script>
-function toggleMegaMenu() {
-    document.querySelector('.mega-menu').classList.toggle('open');
-}
 
-document.addEventListener('click', function(e) {
-    const mega = document.querySelector('.mega-menu');
 
-    if (!e.target.closest('.mega-menu') &&
-        !e.target.closest('[onclick="toggleMegaMenu()"]')) {
-        mega.classList.remove('open');
-    }
+// Manual mega menu toggle: opens only when the Categories link is clicked.
+window.toggleMegaMenu = function(e){
+  if(e) e.stopPropagation();
+  const mega = document.querySelector('.mega-menu');
+  if(mega) mega.classList.toggle('open');
+};
+
+document.addEventListener('click', function(e){
+  const mega = document.querySelector('.mega-menu');
+  if(!mega) return;
+  if(!e.target.closest('.mega-menu') && !e.target.closest('[onclick^="toggleMegaMenu"]')){
+    mega.classList.remove('open');
+  }
 });
+
+document.querySelectorAll('.mega-menu a, .mega-promo button').forEach(function(el){
+  el.addEventListener('click', function(){
+    const mega = document.querySelector('.mega-menu');
+    if(mega) mega.classList.remove('open');
+  });
+});
+
+const heroProductImg = document.getElementById('heroProductImg');
+if(heroProductImg && typeof productImageMap !== 'undefined'){
+  heroProductImg.src = productImageMap[4] || productImageMap[1];
+}
 </script>
+
 </body>
 </html>
